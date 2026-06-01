@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", "SimSun", "STSong", "Songti SC", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  
+  --color-paper: #f5ecd8;
+  --color-ink: #2c2c2c;
+  --color-gold: #d4af37;
+  --color-crimson: #8a0303;
+}
+
+@layer base {
+  body {
+    background-color: #0b0b0b;
+    color: #e5e5e5;
+    background-image: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.4);
+}
+
+/* Classical double border for high-end look */
+.double-border {
+  border: 4px double var(--color-gold);
+}
+
+/* Aged paper styling for popovers */
+.aged-paper-panel {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  background-image: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.05) 100%);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border: 1px solid #dcd1b4;
+}
+
+/* Floating number animation for stats changes */
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1.1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-35px) scale(0.8);
+  }
+}
+
+.animate-float-up {
+  animation: floatUp 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
